@@ -6,6 +6,22 @@ VoodooHDA
 VoodooHDA is an open source audio driver for macOS based on the FreeBSD snd_hda driver.
 A replacement for AppleHDA.kext on Hackintosh machines — analog and HDMI audio.
 
+### In this fork: the volume control works when the headphone jack isn't at sequence 15
+
+This is CloverHackyColor's VoodooHDA with one fix in tranc/Parser.cpp.
+
+**Do you have this problem?** Sound plays, but the volume slider hardly does anything: it is loud down to the lowest step and only 0 % is silent. It happens when the speakers and the headphones share one output inside the codec and the BIOS (or a pin override) puts the headphones at a sequence other than 15, which is common on laptops.
+
+**What was wrong.** VoodooHDA keeps the volume control of a shared output only if it finds the jack. It looked for the jack at sequence 15, although it had already worked out where the jack really is. Now it uses that place. Codecs with the jack at 15 behave as before.
+
+**Tested on:** Acer Aspire 5920G (Realtek ALC888S), Mac OS X 10.4.10 Tiger. There the jack was moved to sequence 15 in VoodooHDA 3.2.0, which takes the same path through the code: the lowest volume went from -21.5 dB to -46 dB and the slider works.
+
+**Not tested yet:** the source change itself on a real machine. It compiles, and it has the same effect in the code, but nobody has run this exact version. Codecs with other shared outputs may gain a volume control they didn't have.
+
+To use it, build it as described below and install it as usual. No setting is needed.
+
+If you try it, please open an [issue](../../issues) and say which laptop and which macOS version it worked on, or didn't. The fix was written with the help of Claude (an AI). License and credits are those of the project.
+
 ### Compilation.
 If you are using systems up to Catalina then open project 
 tranc/VoodooHDA.xcodeproj
