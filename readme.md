@@ -16,7 +16,7 @@ This is CloverHackyColor's VoodooHDA with one fix in tranc/Parser.cpp.
 
 **Tested on:** Acer Aspire 5920G (Realtek ALC888S), Mac OS X 10.4.10 Tiger. There the jack was moved to sequence 15 in VoodooHDA 3.2.0, which takes the same path through the code: the lowest volume went from -21.5 dB to -46 dB and the slider works.
 
-**Not tested yet:** the source change itself on a real machine. It compiles, and it has the same effect in the code, but nobody has run this exact version. Codecs with other shared outputs may gain a volume control they didn't have.
+**Not tested yet:** the source change itself on a real machine. It builds with Xcode 16.4 (`tranc/VoodooHDA_BL.xcodeproj`), and it has the same effect in the code, but nobody has run this exact version. Codecs with other shared outputs may gain a volume control they didn't have.
 
 To use it, build it as described below and install it as usual. No setting is needed.
 
